@@ -2,7 +2,7 @@
 
 # Entrega 4: File Transfer Protocol (FTP)
 
-![FileZilla](media/filezilla.jpg)
+![FileZilla](media/filezilla.png)
 
 ## Integrantes del Grupo 5
 
