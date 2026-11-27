@@ -72,7 +72,7 @@ La interfaz `wlan0` no se utiliza ni se modifica en esta actividad.
 Comprobamos el estado inicial de las interfaces de red:
 
 ```bash
-nmcli device status
+ip a
 ```
 
 Debe aparecer `eth0`; todavía no existe `bnep0`.
@@ -88,7 +88,6 @@ sudo apt install bluez iptables-persistent
 - `bluez`: pila Bluetooth de Linux, incluye `bluetoothctl`.
 - `iptables-persistent`: guarda las reglas de `iptables` para restaurarlas en cada reinicio. Si pregunta por guardar las reglas actuales, se puede responder que sí.
 
-![Instalación de los paquetes](media/paso2.png)
 
 ### 3. Emparejamiento del celular con la Raspberry Pi
 
@@ -112,6 +111,9 @@ exit
 `scan on` permite identificar la MAC del celular, `pair` lo empareja (hay que aceptar el código en ambos dispositivos) y `trust` lo marca como confiable. `XX:XX:XX:XX:XX:XX` se reemplaza por la MAC real del celular.
 
 ![Emparejamiento con bluetoothctl](media/paso3.png)
+![Emparejamiento con bluetoothctl](media/paso3b.png)
+![Emparejamiento con bluetoothctl](media/paso3c.png)
+![Emparejamiento con bluetoothctl](media/paso3d.png)
 
 ### 4. Activación del tethering en el celular
 
@@ -193,8 +195,6 @@ sudo sysctl --system
 
 Recarga la configuración del kernel sin reiniciar. Se puede comprobar con `cat /proc/sys/net/ipv4/ip_forward`, que debe devolver `1`.
 
-![Aplicación de sysctl](media/paso11.png)
-
 ### 12. Regla de NAT (MASQUERADE)
 
 ```bash
@@ -220,6 +220,7 @@ sudo iptables -A FORWARD -i bnep0 -o eth0 -m conntrack --ctstate RELATED,ESTABLI
 - La segunda permite que vuelvan las respuestas (`bnep0` a `eth0`), aceptando solo paquetes de conexiones ya iniciadas desde la red local. Así, Internet no puede iniciar conexiones hacia la LAN.
 
 ![Reglas de FORWARD](media/paso13.png)
+![Reglas de FORWARD](media/paso13b.png)
 
 ### 14. Guardado de las reglas de iptables
 
